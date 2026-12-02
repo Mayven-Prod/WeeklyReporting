@@ -5,50 +5,55 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Weekly Report</title>
 <style>
-:root{--ink:#1c2630;--line:#c3cbd3;--head:#e6edf4;--accent:#1d4f7a;--focus:#fff8d6}
+:root{--head:#c9c9c9;--ui:#444}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#eef1f4;color:var(--ink);font:14px/1.4 Calibri,"Segoe UI",system-ui,sans-serif}
-.tools{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:8px 20px;background:#fff;border-bottom:1px solid var(--line)}
+body{margin:0;background:#333;color:#000;font:11pt/1.25 Cambria,Caladea,Georgia,serif}
+.tools{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:8px 20px;background:#fff;border-bottom:1px solid #bbb;font:13px/1.4 system-ui,"Segoe UI",sans-serif}
 .tools label{display:flex;gap:6px;align-items:center}
-.tools input{width:9em;border:1px solid var(--line);border-radius:4px;padding:4px 6px}
-.hint{color:#5b6773;font-size:12px}
-button{font:inherit;border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:4px;padding:5px 12px;cursor:pointer}
-button:hover{background:var(--head)}
-button.primary{background:var(--accent);color:#fff}
-button.primary:hover{background:#163c5d}
-.page{max-width:1100px;margin:16px auto;padding:20px 24px 36px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
-h1{margin:0 0 12px;font-size:22px;color:var(--accent)}
-h2{margin:22px 0 6px;padding-bottom:2px;font-size:15px;color:var(--accent);border-bottom:2px solid var(--accent)}
-table{width:100%;border-collapse:collapse;table-layout:fixed}
-th,td{border:1px solid var(--line);padding:0;vertical-align:top}
-th{padding:6px;background:var(--head);text-align:left;font-size:13px}
-td.lab{padding:6px;font-weight:600}
+.tools input{width:9em;border:1px solid #bbb;border-radius:4px;padding:4px 6px;font:inherit}
+.hint{color:#666;font-size:12px}
+button{font:13px system-ui,"Segoe UI",sans-serif;border:1px solid var(--ui);background:#fff;color:var(--ui);border-radius:4px;padding:5px 12px;cursor:pointer}
+button:hover{background:#eee}
+button.primary{background:var(--ui);color:#fff}
+button.primary:hover{background:#222}
+.page{width:8.5in;max-width:100%;margin:16px auto;padding:.6875in .75in .5625in;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+h1{margin:0 0 8px;font-size:20pt;line-height:1.2;text-align:center}
+h2{margin:16px 0 4px;font-size:11pt}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10pt}
+th,td{border:1px solid #000;padding:0;vertical-align:top}
+th{padding:4px 5px;background:var(--head);text-align:left}
+.hdr th{background:none;width:17%}
+td.lab{padding:3px 5px}
 .rm{width:30px;text-align:center}
-.rm button{border:0;padding:2px 6px;color:#9a3b3b}
-.add{margin-top:6px;font-size:13px}
-input,textarea,select{display:block;width:100%;border:0;background:transparent;color:inherit;font:inherit;padding:6px;resize:none}
-textarea{min-height:32px;overflow:hidden}
-:is(input,textarea,select):focus{outline:2px solid #4a90d9;outline-offset:-2px;background:var(--focus)}
-.wk{display:flex;gap:6px;align-items:center;padding-right:6px}
-.wk input{width:auto;flex:1}
-.sub{margin:6px 0 4px;font-weight:600}
-.box{border:1px solid var(--line)}
-.sign{display:flex;gap:24px;margin-top:22px}
-.sign label{display:flex;gap:8px;align-items:center;flex:1;font-weight:600}
-.sign input{border-bottom:1px solid var(--line)}
+.rm button{border:0;padding:2px 6px;color:#777}
+.add{margin-top:6px;font-size:12px}
+input,textarea,select{display:block;width:100%;border:0;background:transparent;color:inherit;font:inherit;padding:3px 5px;resize:none}
+textarea{min-height:22px;overflow:hidden}
+:is(input,textarea,select):focus{outline:2px solid #777;outline-offset:-2px;background:#f2f2f2}
+.wk{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:3px 5px}
+.dates{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 8px;padding:6px 10px;border:1px dashed #999;background:#f4f4f4;font:13px system-ui,"Segoe UI",sans-serif}
+.dates label{display:flex;gap:6px;align-items:center}
+.dates input{width:9.5em;border:1px solid #bbb;border-radius:4px;padding:3px 6px;background:#fff}
+.sub{margin:0 0 2px}
+.box{border-bottom:1px solid #000}
+.sign{margin-top:20px}
+.sign label{display:flex;gap:8px;align-items:center;margin-bottom:8px;font-weight:700}
+.sign input{width:260px;border-bottom:1px solid #999}
 .scroll{overflow-x:auto}
-.scroll table{min-width:760px}
-@page{size:A4 landscape;margin:10mm}
+.scroll table{min-width:640px}
+@media screen and (max-width:8.5in){.page{padding:16px 4vw}}
+@page{size:letter portrait;margin:.6875in .75in .5625in}
 @media print{
  body{background:#fff}
  .noprint{display:none!important}
- .page{max-width:none;margin:0;padding:0;box-shadow:none}
+ .page{width:auto;max-width:none;margin:0;padding:0;box-shadow:none}
  .scroll table{min-width:0}
  select{appearance:none}
  tr{break-inside:avoid}
  h2{break-after:avoid}
  th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sign input{border:0}
 }
 </style>
 </head>
@@ -62,18 +67,24 @@ textarea{min-height:32px;overflow:hidden}
 </div>
 
 <main class="page">
-<h1>Software Developer – Weekly Report</h1>
+<h1>Software Developer _ Weekly Report</h1>
 
-<table>
+<div class="dates noprint">
+ <label>Start date <input type="date" data-f="from"></label>
+ <label>End date <input type="date" data-f="to"></label>
+ <span class="hint">Fills in the Reporting week below. This row is not printed.</span>
+</div>
+
+<table class="hdr">
  <tr><th>Department</th><td><input value="Technical" data-f="dept"></td>
   <th>Reporting week</th>
-  <td><div class="wk">From <input type="date" data-f="from"> To <input type="date" data-f="to"></div></td></tr>
- <tr><th>Employee name</th><td><input data-f="emp"></td><th>Supervisor name</th><td><input data-f="sup"></td></tr>
+  <td><div class="wk"><span id="wkText"></span></div></td></tr>
+ <tr><th>Employee Name</th><td><input data-f="emp"></td><th>Supervisor Name</th><td><input data-f="sup"></td></tr>
 </table>
 
 <h2>Role-specific KPI scorecard</h2>
 <div class="scroll"><table id="kpi">
- <thead><tr><th style="width:22%">KPI / measure</th><th>Weekly target</th><th>Actual</th><th>Variance / achievement</th><th>Status</th><th style="width:24%">Evidence / comments</th></tr></thead>
+ <thead><tr><th style="width:20%">KPI / measure</th><th>Weekly target</th><th>Actual</th><th>Variance / achievement</th><th style="width:15%">Status (On track/ At Risk,/Off Track)</th><th style="width:17%">Evidence / comments</th></tr></thead>
  <tbody></tbody>
 </table></div>
 
@@ -103,8 +114,8 @@ textarea{min-height:32px;overflow:hidden}
 <button class="add noprint" data-add="pri">+ Add row</button>
 
 <div class="sign">
- <label>Submitted by <input data-f="by"></label>
- <label>Date <input type="date" data-f="dt"></label>
+ <label>Submitted by: <input data-f="by"></label>
+ <label>Date: <input type="date" data-f="dt"></label>
 </div>
 </main>
 
@@ -158,13 +169,15 @@ function apply(s){
 }
 function title(){
  const a=$('[data-f=from]').value,b=$('[data-f=to]').value;
- let r='';
+ let r='',w='';
  if(a&&b){
-  const x=parse(a),y=parse(b);
-  r=(x.getMonth()===y.getMonth()&&x.getFullYear()===y.getFullYear())
+  const x=parse(a),y=parse(b),same=x.getMonth()===y.getMonth()&&x.getFullYear()===y.getFullYear();
+  w='From '+(same?`${x.getDate()} to ${y.getDate()} ${M[y.getMonth()]}`:`${x.getDate()} ${M[x.getMonth()]} to ${y.getDate()} ${M[y.getMonth()]}`);
+  r=(same)
    ?`${x.getDate()}-${y.getDate()}${M[y.getMonth()]}`
    :`${x.getDate()}${M[x.getMonth()]}-${y.getDate()}${M[y.getMonth()]}`;
  }
+ $('#wkText').textContent=w;
  document.title=`${$('#prefix').value.trim()||'Report'}-WeeklyReport(${r})`;
 }
 function save(){
