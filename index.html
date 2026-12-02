@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly Report</title>
+<style>
+:root{--ink:#1c2630;--line:#c3cbd3;--head:#e6edf4;--accent:#1d4f7a;--focus:#fff8d6}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#eef1f4;color:var(--ink);font:14px/1.4 Calibri,"Segoe UI",system-ui,sans-serif}
+.tools{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:8px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.tools label{display:flex;gap:6px;align-items:center}
+.tools input{width:9em;border:1px solid var(--line);border-radius:4px;padding:4px 6px}
+.hint{color:#5b6773;font-size:12px}
+button{font:inherit;border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:4px;padding:5px 12px;cursor:pointer}
+button:hover{background:var(--head)}
+button.primary{background:var(--accent);color:#fff}
+button.primary:hover{background:#163c5d}
+.page{max-width:1100px;margin:16px auto;padding:20px 24px 36px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+h1{margin:0 0 12px;font-size:22px;color:var(--accent)}
+h2{margin:22px 0 6px;padding-bottom:2px;font-size:15px;color:var(--accent);border-bottom:2px solid var(--accent)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{border:1px solid var(--line);padding:0;vertical-align:top}
+th{padding:6px;background:var(--head);text-align:left;font-size:13px}
+td.lab{padding:6px;font-weight:600}
+.rm{width:30px;text-align:center}
+.rm button{border:0;padding:2px 6px;color:#9a3b3b}
+.add{margin-top:6px;font-size:13px}
+input,textarea,select{display:block;width:100%;border:0;background:transparent;color:inherit;font:inherit;padding:6px;resize:none}
+textarea{min-height:32px;overflow:hidden}
+:is(input,textarea,select):focus{outline:2px solid #4a90d9;outline-offset:-2px;background:var(--focus)}
+.wk{display:flex;gap:6px;align-items:center;padding-right:6px}
+.wk input{width:auto;flex:1}
+.sub{margin:6px 0 4px;font-weight:600}
+.box{border:1px solid var(--line)}
+.sign{display:flex;gap:24px;margin-top:22px}
+.sign label{display:flex;gap:8px;align-items:center;flex:1;font-weight:600}
+.sign input{border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.scroll table{min-width:760px}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+ body{background:#fff}
+ .noprint{display:none!important}
+ .page{max-width:none;margin:0;padding:0;box-shadow:none}
+ .scroll table{min-width:0}
+ select{appearance:none}
+ tr{break-inside:avoid}
+ h2{break-after:avoid}
+ th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="tools noprint">
+ <label>Filename prefix <input id="prefix" placeholder="NAME"></label>
+ <button id="export" class="primary">Export PDF</button>
+ <button id="next">Start next week</button>
+ <button id="restore" hidden>Restore previous week</button>
+ <span class="hint">Choose “Save as PDF” in the print dialog. Drafts autosave in this browser.</span>
+</div>
+
+<main class="page">
+<h1>Software Developer – Weekly Report</h1>
+
+<table>
+ <tr><th>Department</th><td><input value="Technical" data-f="dept"></td>
+  <th>Reporting week</th>
+  <td><div class="wk">From <input type="date" data-f="from"> To <input type="date" data-f="to"></div></td></tr>
+ <tr><th>Employee name</th><td><input data-f="emp"></td><th>Supervisor name</th><td><input data-f="sup"></td></tr>
+</table>
+
+<h2>Role-specific KPI scorecard</h2>
+<div class="scroll"><table id="kpi">
+ <thead><tr><th style="width:22%">KPI / measure</th><th>Weekly target</th><th>Actual</th><th>Variance / achievement</th><th>Status</th><th style="width:24%">Evidence / comments</th></tr></thead>
+ <tbody></tbody>
+</table></div>
+
+<h2>Key activities and deliverables</h2>
+<div class="scroll"><table id="act">
+ <thead><tr><th style="width:24%">Activity / deliverable</th><th>Planned output</th><th>Actual result / evidence</th><th style="width:11%">Status</th><th>Owner / due date</th><th class="rm noprint"></th></tr></thead>
+ <tbody></tbody>
+</table></div>
+<button class="add noprint" data-add="act">+ Add row</button>
+
+<h2>Risks, blockers and management support</h2>
+<div class="scroll"><table id="risk">
+ <thead><tr><th>Risk / blocker</th><th>Impact / urgency</th><th>Mitigation / support required</th><th>Owner &amp; deadline</th><th class="rm noprint"></th></tr></thead>
+ <tbody></tbody>
+</table></div>
+<button class="add noprint" data-add="risk">+ Add row</button>
+
+<h2>Cross-functional coordination and client/internal feedback</h2>
+<p class="sub">Teams/clients engaged, handovers completed, feedback received and follow-up required:</p>
+<div class="box"><textarea data-f="coord" rows="3"></textarea></div>
+
+<h2>Priorities for next week</h2>
+<div class="scroll"><table id="pri">
+ <thead><tr><th style="width:30%">Priority / deliverable</th><th>Expected result / KPI</th><th style="width:14%">Due date</th><th>Dependencies / support needed</th><th class="rm noprint"></th></tr></thead>
+ <tbody></tbody>
+</table></div>
+<button class="add noprint" data-add="pri">+ Add row</button>
+
+<div class="sign">
+ <label>Submitted by <input data-f="by"></label>
+ <label>Date <input type="date" data-f="dt"></label>
+</div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ST=['','On track','At risk','Off track'];
+const T={act:{n:5,sel:{3:ST},min:4},risk:{n:4,min:2},pri:{n:4,min:3}};
+const KPIS=['Development tasks completed on time (%)','Bugs fixed / defects closed','Testing errors / post-implementation defects','Features or integrations delivered','Code/documentation updates completed'];
+const KF=['t','a','v','s','c'];
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const K='wr.state',KB='wr.backup',KM='wr.meta',KP='wr.prefix';
+
+const ls={
+ get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const sel=(o,attr)=>`<select ${attr}>`+o.map(x=>`<option>${x}</option>`).join('')+'</select>';
+
+// Build the KPI rows
+$('#kpi tbody').innerHTML=KPIS.map((l,i)=>`<tr><td class="lab">${l}</td>`+KF.map(f=>
+ `<td>${f==='s'?sel(ST,`data-f="k${i}${f}"`):`<textarea data-f="k${i}${f}"></textarea>`}</td>`).join('')+'</tr>').join('');
+
+function addRow(t,v=[]){
+ const c=T[t],tr=document.createElement('tr');
+ let h='';
+ for(let i=0;i<c.n;i++)h+='<td>'+(c.sel&&c.sel[i]?sel(c.sel[i],''):'<textarea></textarea>')+'</td>';
+ tr.innerHTML=h+'<td class="rm noprint"><button title="Remove row">×</button></td>';
+ tr.querySelectorAll('textarea,select').forEach((e,i)=>e.value=v[i]||'');
+ $(`#${t} tbody`).append(tr);
+}
+function grow(el){(el?[el]:$$('textarea')).forEach(e=>{e.style.height='auto';e.style.height=e.scrollHeight+'px'})}
+
+function collect(){
+ const s={f:{},r:{}};
+ $$('[data-f]').forEach(e=>s.f[e.dataset.f]=e.value);
+ for(const t in T)s.r[t]=$$(`#${t} tbody tr`).map(tr=>[...tr.querySelectorAll('textarea,select')].map(e=>e.value));
+ return s;
+}
+function apply(s){
+ const f=(s&&s.f)||{};
+ $$('[data-f]').forEach(e=>e.value=f[e.dataset.f]??(e.dataset.f==='dept'?'Technical':''));
+ for(const t in T){
+  $(`#${t} tbody`).innerHTML='';
+  const r=(s&&s.r&&s.r[t])||[];
+  for(let i=0;i<Math.max(r.length,T[t].min);i++)addRow(t,r[i]);
+ }
+ grow();title();
+}
+function title(){
+ const a=$('[data-f=from]').value,b=$('[data-f=to]').value;
+ let r='';
+ if(a&&b){
+  const x=parse(a),y=parse(b);
+  r=(x.getMonth()===y.getMonth()&&x.getFullYear()===y.getFullYear())
+   ?`${x.getDate()}-${y.getDate()}${M[y.getMonth()]}`
+   :`${x.getDate()}${M[x.getMonth()]}-${y.getDate()}${M[y.getMonth()]}`;
+ }
+ document.title=`${$('#prefix').value.trim()||'Report'}-WeeklyReport(${r})`;
+}
+function save(){
+ ls.set(K,collect());
+ const m=ls.get(KM,{});m.edited=Date.now();ls.set(KM,m);
+}
+function restoreBtn(){$('#restore').hidden=!localStorage.getItem(KB)}
+
+// Events
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.matches('textarea'))grow(t);
+ if(t.id==='prefix'){ls.set(KP,t.value)}
+ else{
+  if(t.dataset.f==='from'&&t.value)$('[data-f=to]').value=add(t.value,4);
+  save();
+ }
+ title();
+});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]');
+ if(a){addRow(a.dataset.add);save();return}
+ const r=e.target.closest('.rm button');
+ if(r){r.closest('tr').remove();save()}
+});
+window.addEventListener('beforeprint',()=>{grow();title()});
+window.addEventListener('afterprint',()=>{const m=ls.get(KM,{});m.printed=Date.now();ls.set(KM,m)});
+window.addEventListener('resize',()=>grow());
+$('#export').onclick=()=>window.print();
+
+$('#next').onclick=()=>{
+ const m=ls.get(KM,{}),s=collect(),dirty=(m.edited||0)>(m.printed||0);
+ const msg=dirty
+  ?'You have changes you haven’t exported to PDF. The browser can only tell that the print dialog was opened, not that a file was saved.\n\nStart next week anyway? Your current report is kept, and you can restore it.'
+  :'Start next week? Priorities carry over into Key activities. Your current report is kept, and you can restore it.';
+ if(!confirm(msg))return;
+ ls.set(KB,s);
+ const f=s.f;
+ const n={
+  f:{dept:f.dept,emp:f.emp,sup:f.sup,by:f.by,dt:iso(new Date()),from:f.from?add(f.from,7):'',to:f.to?add(f.to,7):''},
+  r:{act:(s.r.pri||[]).filter(r=>r.some(x=>x)).map(r=>[r[0],r[1],'','',r[2]])}
+ };
+ KPIS.forEach((_,i)=>n.f[`k${i}t`]=f[`k${i}t`]);
+ apply(n);ls.set(K,collect());ls.set(KM,{});restoreBtn();scrollTo(0,0);
+};
+$('#restore').onclick=()=>{
+ const b=ls.get(KB);
+ if(b&&confirm('Replace the current report with the one saved before you started next week?')){apply(b);save()}
+};
+
+// Init
+$('#prefix').value=ls.get(KP,'JOAN.O.B');
+let init=ls.get(K);
+if(!init){
+ const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));
+ init={f:{from:iso(d),to:add(iso(d),4),dt:iso(new Date())}};
+}
+apply(init);restoreBtn();
+</script>
+</body>
+</html>
